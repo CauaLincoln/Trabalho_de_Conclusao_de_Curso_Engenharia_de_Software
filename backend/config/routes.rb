@@ -1,0 +1,24 @@
+Rails.application.routes.draw do
+  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+
+  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  post "auth/login" => "authentication#login"
+
+  resources :trips, only: [ :show, :create ] do
+    member do
+      get :budget
+      get :documents
+    end
+  end
+
+  resources :days, only: [ :show ]
+  resources :expenses, only: [ :create ]
+  resources :documents, only: [ :create ]
+  resources :activities, only: [ :create, :destroy ]
+
+  # Defines the root path route ("/")
+  # root "posts#index"
+end
