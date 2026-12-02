@@ -1,0 +1,52 @@
+# Logs e temporários
+*.log
+*.tmp
+tmp/
+log/
+
+# Dependências
+node_modules/
+vendor/bundle/
+
+# Compilações e caches
+.next/
+out/
+build/
+dist/
+.cache/
+
+# Ambientes e segredos
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+master.key
+credentials.yml.enc
+
+# PostgreSQL local (binários e dados)
+pgsql/
+
+# ActiveStorage uploads locais
+backend/storage/*
+!backend/storage/.keep
+
+# Manuais externos da instituição (evitar redistribuir PDFs de terceiros)
+2022_Manual-de-Normatizacao_ABNT.pdf
+Manual_TCC_*.pdf
+
+# Arquivos internos de apoio, notas e skills (mantidos apenas localmente)
+.agents/
+skills-lock.json
+docs/
+*.md
+!/README.md
+tcc/artigo/artigo_tcc_unisa.html
+tcc/artigo/gerar_pdf.ps1
+
+# Sistema Operacional e IDEs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
